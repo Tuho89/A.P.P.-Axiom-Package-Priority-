@@ -7,14 +7,14 @@ A.P.P. is a small Windows 10/11 tray program (C#, .NET 10) that gives games the 
 ## Download
 
 1. Download **A.P.P.-0.1.0-win-x64.zip** from [Releases](https://github.com/Tuho89/A.P.P.-Axiom-Package-Priority-/releases/latest) and unzip it into a folder of its own: A.P.P. keeps its settings and session files next to the program.
-2. Run **AxiomPackagePriority.exe**. There is no installer, and no .NET install is needed: the runtime is inside the exe.
+2. Install the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) if it is not installed yet, then run **AxiomPackagePriority.exe**. There is no installer.
 3. Windows asks for administrator rights. A.P.P. needs them to move other programs to other CPU cores, change their priorities, read program launch events and set the graphics card.
 4. The exe is not code-signed, so SmartScreen may show "Windows protected your PC": click **More info**, then **Run anyway**.
 
 A.P.P. is open source: the whole program is in [src](src), and the release is built from it. To build it yourself, install the .NET 10 SDK and run:
 
 ```
-dotnet publish src -c Release -r win-x64 --self-contained -p:PublishSingleFile=true
+dotnet publish src -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true
 ```
 
 ## What it does
