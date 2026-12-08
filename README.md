@@ -2,6 +2,21 @@
 
 A.P.P. is a small Windows 10/11 tray program (C#, .NET 10) that gives games the best CPU threads and moves everything else out of their way. It also gives games memory, disk and GPU priority over background programs, reads and tunes NVIDIA graphics cards per game, and shows a report after each game session. It starts elevated, sits in the tray, and runs without any input from you.
 
+![A.P.P. session report of a Warframe session](docs/session-report.png)
+
+## Download
+
+1. Download **A.P.P.-0.1.0-win-x64.zip** from [Releases](https://github.com/Tuho89/A.P.P.-Axiom-Package-Priority-/releases/latest) and unzip it into a folder of its own: A.P.P. keeps its settings and session files next to the program.
+2. Run **AxiomPackagePriority.exe**. There is no installer, and no .NET install is needed: the runtime is inside the exe.
+3. Windows asks for administrator rights. A.P.P. needs them to move other programs to other CPU cores, change their priorities, read program launch events and set the graphics card.
+4. The exe is not code-signed, so SmartScreen may show "Windows protected your PC": click **More info**, then **Run anyway**.
+
+A.P.P. is open source: the whole program is in [src](src), and the release is built from it. To build it yourself, install the .NET 10 SDK and run:
+
+```
+dotnet publish src -c Release -r win-x64 --self-contained -p:PublishSingleFile=true
+```
+
 ## What it does
 
 - **Reads the CPU layout from Windows:** physical cores, SMT siblings, P- and E-cores, and the L3 cache of each CCD.
@@ -25,6 +40,25 @@ A.P.P. is a small Windows 10/11 tray program (C#, .NET 10) that gives games the 
 - **Window:** an always-on-top window that never takes focus from the game, resizable from a compact view to the full dashboard. It shows CPU and GPU load, the prioritized program with its live core count and load (and for games the GPU profile and a CPU and a GPU learning bar, the GPU bar counting only time that ran with its cycle's GPU profile; once the 12 cycles are done, a "Performance solidified" pill replaces the bars and opens the report of the session in which learning ended, or the last session report), the assigned, free and parked threads, and the GPU, Memory, Memory Leak Log, Settings, Games and About pages.
 - **Games page:** one tile per game played or added by hand, in columns, with its progress (learning cycle, the scores of the CPU starts and GPU profiles), its profile (the CPU start and GPU profile it runs now, or the learned ones), its fine-tuning (the 3 GPU profiles and their settings, the power it needs, clean sessions and crashes) and its last session. Each tile starts collapsed to its top part (name, GPU mode, learning cycle and the CPU and GPU learning bars, or the "Performance solidified" pill once learning is done); click that part to expand or collapse that tile alone (the other column does not move), and click the expanded part for the game's last session report. **Add game** opens a pop-up with two tabs: the programs not on the games list yet from the launchers' game folders, Windows' installed apps, Windows Game Bar's games and the programs running now, or Browse for any .exe.
 - **Tray menu:** Status, Window, Session report, Memory leaks, Settings, Reload settings, Start at logon, Exit.
+
+## Measured results
+
+A.P.P.'s own numbers from normal play on one PC (Ryzen 9 7900X3D, GeForce RTX 5070 Ti). Each learning cycle is one hour of play, and its score is the median FPS of its minutes.
+
+| Cycle | CPU start | GPU profile | Warframe | World of Warcraft | No Asteroids |
+|---|---|---|---|---|---|
+| 1 | fastest 25% | as found | 187.8 | 163.5 | 22.8 |
+| 2 | fastest 50% | efficient | 242.7 | 128.4 | 20.8 |
+| 3 | 75% | performance | 233.1 | 122.5 | 165.7 |
+| 4 | no change | as found | 236.0 | 40.9 | 163.6 |
+| 5 | fastest 25% | efficient | | 40.8 | 165.9 |
+| 6 | fastest 50% | performance | | 89.5 | |
+
+Cycle 4 is the "before": A.P.P. leaves the game's cores alone and the graphics card as found. No game has finished its 12 cycles yet, so A.P.P. has not picked a winner for any of them. One hour per setting is not a benchmark: World of Warcraft ran at 163.5 and at 40.8 FPS with the same CPU start (cycles 1 and 5), and No Asteroids at 20.8 and at 165.9 FPS with the same GPU profile (cycles 2 and 5). The same setting can give very different FPS in different hours, which is why A.P.P. tests every pair over 12 hours before it decides.
+
+![A.P.P. Games page with the learning progress of each game](docs/games-page.png)
+
+Two full session reports, exported by A.P.P. as PDFs: [Warframe](docs/samples/warframe-session-report.pdf), [World of Warcraft](docs/samples/world-of-warcraft-session-report.pdf).
 
 ## Files next to the program
 
